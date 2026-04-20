@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+
+<body>
+    <h2>Danh sách Employee</h2>
+    <a th:href="@{/employee/new}">Add</a>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Salary</th>
+                <th>Avatar</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${employees}">
+                <td style="padding: 8px;" th:text="${item.id}"></td>
+                <td style="padding: 8px;" th:text="${item.fullName}"></td>
+                <td style="padding: 8px;" th:text="${item.position}"></td>
+                <td style="padding: 8px;" th:text="${item.salary}"></td>
+                <td style="padding: 8px;" th:text="${item.avatar}"></td>
+                <td style="padding: 8px;" colspan="2">
+                    <button type="submit">Sửa</button>
+                    <button>Xoá</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

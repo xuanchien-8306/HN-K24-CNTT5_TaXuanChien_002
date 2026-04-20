@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add</title>
+</head>
+<body>
+    <h1>Add Employee</h1>
+    <form th:action="@{/employees}" th:object="${employee}" method="post">
+        <div>
+            <label>ID:</label><br>
+            <input type="text" th:field="*{id}" placeholder="Nhập id ...">
+        </div>
+        <div>
+            <label>FullName:</label><br>
+            <input type="text" th:field="*{fullName}" placeholder="Nhập fullName ...">
+        </div>
+        <div>
+            <label>Position:</label><br>
+            <select th:field="*{position}">
+                <option value="Fresher">Fresher</option>
+                <option value="Tester">Tester</option>
+                <option value="FullStack">FullStack</option>
+            </select>
+
+        </div>
+        <div>
+            <label>Salary:</label><br>
+            <input type="text" th:field="*{salary}" placeholder="Nhâp salary ...">
+        </div>
+        <div>
+            <label>Avatar:</label><br>
+            <input type="text" th:field="*{avatar}" placeholder="Nhập avatar ...">
+        </div>
+        <button type="submit">
+            Lưu dữ liệu
+        </button>
+    </form>
+</body>
+</html>
